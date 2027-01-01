@@ -1,0 +1,1 @@
+"""Oparel duckdb metadata connector."""

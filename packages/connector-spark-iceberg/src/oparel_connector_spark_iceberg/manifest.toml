@@ -1,0 +1,16 @@
+[connector]
+contract_version = 2
+name = "spark_iceberg"
+version = "0.1.0"
+source_type = "spark_iceberg"
+transport = "mcp"
+mcp_protocol = "oparel.source-mcp.v1"
+mcp_command = ["__python__", "-m", "oparel_connector_spark_iceberg.server"]
+mcp_transports = ["stdio", "streamable-http"]
+entrypoint = "oparel_connector_spark_iceberg.connector:create_connector"
+extra = "spark_iceberg"
+capabilities = ["probe", "discover_catalog", "observe_metadata"]
+dependencies = []
+permissions = ["read"]
+dialect = "spark"
+references = ["references/authoring.md", "references/dialect.md"]

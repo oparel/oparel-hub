@@ -1,0 +1,15 @@
+[connector]
+contract_version = 2
+name = "sqlfiles"
+version = "0.0.1"
+source_type = "sqlserver"
+transport = "mcp"
+mcp_protocol = "oparel.source-mcp.v1"
+mcp_command = ["__python__", "-m", "oparel_connector_sqlfiles.server"]
+mcp_transports = ["stdio", "streamable-http"]
+entrypoint = "oparel_connector_sqlfiles.connector:create_connector"
+extra = "sqlfiles"
+capabilities = ["probe", "discover_catalog"]
+dependencies = []
+permissions = ["read"]
+dialect = "tsql"

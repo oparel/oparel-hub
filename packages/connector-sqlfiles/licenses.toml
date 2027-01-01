@@ -1,0 +1,8 @@
+[[dependency]]
+name = "oparel"
+requirement = "oparel>=0.1.0,<1.0"
+spdx = "MIT"
+source = "https://github.com/oparel/oparel"
+verified_version = "0.0.6"
+verified_on = "2026-12-30"
+evidence = "license field and LICENSE in the host repository"

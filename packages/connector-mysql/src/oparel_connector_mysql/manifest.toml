@@ -1,0 +1,15 @@
+[connector]
+contract_version = 2
+name = "mysql"
+version = "0.0.2"
+source_type = "mysql"
+transport = "mcp"
+mcp_protocol = "oparel.source-mcp.v1"
+mcp_command = ["__python__", "-m", "oparel_connector_mysql.server"]
+mcp_transports = ["stdio", "streamable-http"]
+entrypoint = "oparel_connector_mysql.connector:create_connector"
+extra = "mysql"
+capabilities = ["probe", "discover_catalog"]
+dependencies = ["pymysql"]
+permissions = ["read"]
+dialect = "mysql"

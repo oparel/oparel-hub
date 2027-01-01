@@ -1,0 +1,15 @@
+[connector]
+contract_version = 2
+name = "postgres"
+version = "0.0.2"
+source_type = "postgres"
+transport = "mcp"
+mcp_protocol = "oparel.source-mcp.v1"
+mcp_command = ["__python__", "-m", "oparel_connector_postgres.server"]
+mcp_transports = ["stdio", "streamable-http"]
+entrypoint = "oparel_connector_postgres.connector:create_connector"
+extra = "postgres"
+capabilities = ["probe", "discover_catalog"]
+dependencies = ["psycopg"]
+permissions = ["read"]
+dialect = "postgres"
