@@ -32,4 +32,6 @@ python tools/catalog.py show connector-postgres
 - **Links and dependencies only:** This repository ships only small MIT-licensed adapter code. External drivers (`psycopg`, `oracledb`, `duckdb`, `PyMySQL`, `clickhouse-connect`, `pymongo`, `sqlglot`, `llama-cpp-python`) are declared as standard Python dependencies and installed from PyPI by the user.
 - **No bundled binaries or model weights:** Model artifacts (such as Qwen3 GGUF files, Apache-2.0) are never stored or redistributed here; they are referenced via pinned HTTPS URLs + SHA-256 checksums and downloaded only on explicit `oparel model download`.
 - **Explicit activation:** Installing a package does not activate it or grant sandbox isolation. `oparel connector list` and `oparel connector check` inspect manifests without executing plugin code.
-- **Documentation:** See [docs/dependency-policy.md](docs/dependency-policy.md), [docs/real-source-tests.md](docs/real-source-tests.md), [SECURITY.md](SECURITY.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Bounded dependencies & verification:** Every extension declares upper-bounded dependencies and third-party notices verified in CI; live database integration checks stay opt-in and read-only.
+
+[Security](SECURITY.md) · [License](LICENSE)

@@ -339,7 +339,9 @@ def main() -> int:
                 "checks": report.checks,
                 "host": host_identity(args.host),
                 "public_host": public_result,
-                "real_database": "not run by verify_install.py (see docs/real-source-tests.md)",
+                "real_database": (
+                    "not run by verify_install.py (run live read-only source checks separately)"
+                ),
                 "resolved_versions": resolved,
                 "tested_on": datetime.now(UTC).strftime("%Y-%m-%d"),
             },
